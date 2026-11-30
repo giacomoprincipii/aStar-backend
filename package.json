@@ -1,0 +1,25 @@
+{
+  "name": "astar-backend",
+  "type": "module",
+  "scripts": {
+    "start": "node dist/server.js",
+    "dev": "nodemon"
+  },
+  "dependencies": {
+    "astar-typescript": "^1.2.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "typescript": "^7.0.2"
+  }
+}
