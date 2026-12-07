@@ -1,0 +1,11 @@
+node_modules/
+LICENCE
+README.md
+Dockerfile
+docker-compose.yaml
+.gitignore
+.dockerignore
+dist/
+sql/
+.prettierignore
+.prettierrc

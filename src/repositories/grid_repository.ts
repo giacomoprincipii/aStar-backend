@@ -1,0 +1,49 @@
+import { gridDAO, type GridDAO } from '../daos/grid_dao.js';
+import { oldGridDAO, type OldGridDAO } from '../daos/oldgrid_dao.js';
+import type { Filter } from '../types/types.js';
+
+export class GridRepository {
+    private static instance: GridRepository | null = null;
+    private gridDAO: GridDAO;
+    private oldGridDAO: OldGridDAO;
+
+    private constructor() {
+        this.gridDAO = gridDAO;
+        this.oldGridDAO = oldGridDAO;
+    }
+
+    public static getInstance() {
+        if (!GridRepository.instance) {
+            GridRepository.instance = new GridRepository();
+        }
+        return GridRepository.instance;
+    }
+
+    public async create(userId: string, matrix: number[][]) {
+        return await this.gridDAO.create(userId, matrix);
+    }
+
+    public async findAll() {
+        return await this.gridDAO.findAll();
+    }
+
+    public async findAllGridHistory(gridId: string, filter: Filter) {
+        return await this.oldGridDAO.findAll(gridId, filter);
+    }
+
+    public async findById(gridId: string) {
+        return await this.gridDAO.findById(gridId);
+    }
+
+    public async update(
+        oldMatrix: number[][],
+        newMatrix: number[][],
+        requestId: number,
+        gridId: string,
+    ) {
+        await this.oldGridDAO.create(requestId, oldMatrix);
+        return await this.gridDAO.updateMatrix(newMatrix, gridId);
+    }
+}
+
+export const gridRepository = GridRepository.getInstance();
