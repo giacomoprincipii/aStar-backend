@@ -9,7 +9,7 @@ export const POSTGRES_USER = process.env.POSTGRES_USER || 'postgres';
 export const POSTGRES_PASSWORD = process.env.POSTGRES_PASSWORD || 'postgres';
 
 if (!process.env.PRIVATE_KEY || !process.env.PUBLIC_KEY) {
-    throw new Error('PRIVATE_KEY or PUBLIC_KEY missing on .env file.');
+    throw new Error('PRIVATE_KEY or PUBLIC_KEY missing on .env file');
 }
 
 export const PRIVATE_KEY = process.env.PRIVATE_KEY;

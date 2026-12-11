@@ -23,8 +23,8 @@ export class GridRepository {
         return await this.gridDAO.create(userId, matrix);
     }
 
-    public async findAll() {
-        return await this.gridDAO.findAll();
+    public async findAll(userId: string) {
+        return await this.gridDAO.findAll(userId);
     }
 
     public async findAllGridHistory(gridId: string, filter: Filter) {
@@ -42,7 +42,7 @@ export class GridRepository {
         gridId: string,
     ) {
         await this.oldGridDAO.create(requestId, oldMatrix);
-        return await this.gridDAO.updateMatrix(newMatrix, gridId);
+        await this.gridDAO.updateMatrix(newMatrix, gridId);
     }
 }
 

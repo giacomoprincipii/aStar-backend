@@ -28,9 +28,13 @@ class UserController {
         }
     };
 
-    public admin = async (req: Request, res: Response, next: NextFunction) => {
+    public recharge = async (
+        req: Request,
+        res: Response,
+        next: NextFunction,
+    ) => {
         try {
-            await this.userService.addCredit(req.body.email, req.body.credit);
+            await this.userService.recharge(req.body.email, req.body.credit);
             res.status(200).json({
                 message: 'credits added.',
             });

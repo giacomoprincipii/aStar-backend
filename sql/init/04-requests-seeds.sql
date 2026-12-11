@@ -1,0 +1,22 @@
+\c astar
+
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-28 10:14:22', 'rejected', ARRAY[[0,0]], '2650bf75-ba42-4443-a50f-1c38630881b8', '8acfb191-bf30-4938-b672-e04ae89ed99e');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-14 09:15:22', 'approved', ARRAY[[0,0],[2,1],[5,3],[7,4],[3,2]], 'f16f18c0-1437-4304-bbba-78a2701f23a7', '26046dc0-5ddb-4b04-9d27-ae1622575415');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-18 16:42:09', 'rejected', ARRAY[[0,0]], '4ecf8716-b959-4ce0-9c1a-fff005ed8233', '8039a1db-6004-439a-94b3-4024a34efa98');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-22 13:05:51', 'rejected', ARRAY[[0,0],[0,1],[1,1],[6,1]], 'e9c9e013-0897-4c25-be30-1b8b43e97b24', 'c9086766-cce1-4d0a-b8c8-df97817c40e0');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-11 11:05:45', 'approved', ARRAY[[0,0],[9,7],[4,3],[2,5],[7,1]], 'e08bc804-125c-492d-af94-6fea809075ae', '8039a1db-6004-439a-94b3-4024a34efa98');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-15 19:28:34', 'rejected', ARRAY[[5,8],[7,6]], '96d351a9-8b9a-427e-8e2a-84ffba10e296', '2c9e9a03-f97f-4c87-8107-8d4ccaae6013');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-21 14:42:10', 'approved', ARRAY[[1,0],[4,2],[6,3],[0,4],[7,1]], 'f16f18c0-1437-4304-bbba-78a2701f23a7', 'ee417c26-5e22-4c75-83f4-de77a3fd2ae1');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-12-02 17:45:55', 'approved', ARRAY[[1,2],[3,4],[5,6],[0,1],[6,3]], '96d351a9-8b9a-427e-8e2a-84ffba10e296', '26046dc0-5ddb-4b04-9d27-ae1622575415');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-12-01 08:50:17', 'pending', ARRAY[[0,0]], 'f1004ecb-9778-4954-a2cc-901d40623d9c', '48a36ec3-31dc-42a4-bd34-bfb87219fff2');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-16 12:19:40', 'rejected', ARRAY[[0,9],[1,3],[4,8]], 'ae93dda3-097e-41e7-a7d0-c34c1eeadacb', '8039a1db-6004-439a-94b3-4024a34efa98');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-29 21:03:11', 'rejected', ARRAY[[0,1],[1,1],[3,0]], 'c79ef91b-93e0-4c70-b0fb-dde7f1a55d51', '8039a1db-6004-439a-94b3-4024a34efa98');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-26 16:20:33', 'approved', ARRAY[[1,1],[8,6],[3,2],[5,4],[0,7]], 'e08bc804-125c-492d-af94-6fea809075ae', '48a36ec3-31dc-42a4-bd34-bfb87219fff2');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-13 15:37:02', 'pending', ARRAY[[0,2],[4,0],[7,1]], '68eed075-65e3-44d7-b9c6-ce8fb33de7ad', '2c9e9a03-f97f-4c87-8107-8d4ccaae6013');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-28 18:11:49', 'pending', ARRAY[[0,0]], 'f1004ecb-9778-4954-a2cc-901d40623d9c', 'c9086766-cce1-4d0a-b8c8-df97817c40e0');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-20 15:33:48', 'approved', ARRAY[[7,7],[2,3],[5,1],[0,8],[4,4]], '96d351a9-8b9a-427e-8e2a-84ffba10e296', '26046dc0-5ddb-4b04-9d27-ae1622575415');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-25 12:08:19', 'approved', ARRAY[[2,1],[4,5],[6,0],[1,7],[7,2]], '96d351a9-8b9a-427e-8e2a-84ffba10e296', '2c9e9a03-f97f-4c87-8107-8d4ccaae6013');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-30 18:50:12', 'approved', ARRAY[[2,0],[6,5],[9,2],[1,4],[4,7]], 'e08bc804-125c-492d-af94-6fea809075ae', '2c9e9a03-f97f-4c87-8107-8d4ccaae6013');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-11 09:44:28', 'rejected', ARRAY[[0,5],[2,0]], '450eb798-479b-4d8f-a7af-92a46fe0d46b', 'ee417c26-5e22-4c75-83f4-de77a3fd2ae1');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-12-07 20:15:06', 'rejected', ARRAY[[0,1],[0,6]], 'd7d0546f-b63e-4b3c-a1d1-d811a7652044', 'ee417c26-5e22-4c75-83f4-de77a3fd2ae1');
+insert into requests (create_date, status, modifies, grid_id, user_id) values ('2026-11-19 08:12:05', 'approved', ARRAY[[0,0],[6,8],[3,2],[7,4],[1,6]], '96d351a9-8b9a-427e-8e2a-84ffba10e296', '8acfb191-bf30-4938-b672-e04ae89ed99e');

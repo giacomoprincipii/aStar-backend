@@ -34,7 +34,7 @@ class GridController {
         next: NextFunction,
     ) => {
         try {
-            const grids = await this.gridService.findAll();
+            const grids = await this.gridService.findAll(req.userId!);
             res.status(200).json(grids);
         } catch (err) {
             next(err);
@@ -108,14 +108,12 @@ class GridController {
         next: NextFunction,
     ) => {
         try {
-            const result = await this.gridService.newRequest(
+            const result = await this.gridService.reqUpdate(
                 req.body.modifies,
                 req.params.id,
                 req.userId!,
             );
-
-            const statusCode = result.immediate ? 200 : 201;
-            res.send(statusCode).json(result.message);
+            res.status(200).json(result);
         } catch (err) {
             next(err);
         }

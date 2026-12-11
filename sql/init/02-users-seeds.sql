@@ -1,3 +1,5 @@
+\c astar
+
 insert into users (id, name, surname, admin, email, password, credit) values ('8039a1db-6004-439a-94b3-4024a34efa98', 'Jamima', 'Hoonahan', true, 'jhoonahan0@blogs.com', 'gU0!@cl4oIb', 97.775);
 insert into users (id, name, surname, admin, email, password, credit) values ('baaf45ed-5d3e-43dc-84b2-c12dfddb29ff', 'Thaine', 'Regitz', false, 'tregitz1@wikispaces.com', 'yJ4#oA$6IE!', 81.375);
 insert into users (id, name, surname, admin, email, password, credit) values ('51aa0feb-320a-4468-aae7-8c109a0e85bb', 'Daile', 'Meakes', false, 'dmeakes2@dailymail.co.uk', 'xF6%S##!f@', 0.900);

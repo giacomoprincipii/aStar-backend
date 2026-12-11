@@ -21,15 +21,16 @@ export class UserService {
         return UserService.instance;
     }
 
+    // check if the password is correct for the given email, then generate the jwt
     public async genJwsToken(email: string, password: string) {
         const user = await this.userRepository.findByEmail(email);
 
         if (!user) {
-            throw new AppError('invalid credential.', 401);
+            throw new AppError('invalid credential', 401);
         }
 
         if (user.password !== password) {
-            throw new AppError('invalid credential.', 401);
+            throw new AppError('invalid credential', 401);
         }
 
         const userToken = jwt.sign(
@@ -47,11 +48,40 @@ export class UserService {
         return userToken;
     }
 
-    public async addCredit(email: string, credit: number) {
-        const result = await this.userRepository.addCredit(email, credit);
+    public async recharge(email: string, credit: number) {
+        await this.findByEmail(email);
+        await this.addCredit(email, credit);
+    }
 
-        if (!result) {
-            throw new AppError('user not found.', 404);
+    public async addCredit(email: string, credit: number) {
+        await this.userRepository.addCredit(email, credit);
+    }
+
+    public async subtractCredit(email: string, credit: number) {
+        await this.userRepository.subtractCredit(email, credit);
+    }
+
+    public async findByEmail(email: string) {
+        const user = await this.userRepository.findByEmail(email);
+
+        if (!user) {
+            throw new AppError('user not found', 404);
+        }
+        return user;
+    }
+
+    public async findById(id: string) {
+        const user = await this.userRepository.findById(id);
+
+        if (!user) {
+            throw new AppError('user not found', 404);
+        }
+        return user;
+    }
+
+    public checkCredit(credit: number, price: number) {
+        if (credit < price) {
+            throw new AppError('insufficient credits', 400);
         }
     }
 }

@@ -27,8 +27,12 @@ export class GridDAO {
         });
     }
 
-    public async findAll() {
-        return await this.gridModel.findAll();
+    public async findAll(userId: string) {
+        return await this.gridModel.findAll({
+            where: {
+                user_id: userId,
+            },
+        });
     }
 
     public async findById(gridId: string) {
@@ -36,7 +40,7 @@ export class GridDAO {
     }
 
     public async updateMatrix(matrix: number[][], gridId: string) {
-        return await this.gridModel.update(
+        await this.gridModel.update(
             {
                 instance: { grid: { matrix } },
             },

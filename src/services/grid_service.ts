@@ -2,29 +2,29 @@ import {
     gridRepository,
     type GridRepository,
 } from '../repositories/grid_repository.js';
-import {
-    userRepository,
-    type UserRepository,
-} from '../repositories/user_repository.js';
-import {
-    requestRepository,
-    type RequestRepository,
-} from '../repositories/request_repository.js';
+import { userService, type UserService } from './user_service.js';
+import { requestService, type RequestService } from './request_service.js';
 import type { Filter } from '../types/types.js';
 import { AppError } from '../errors/custom_errors.js';
 import type { Points } from '../types/types.js';
 import { AStarFinder } from 'astar-typescript';
+import type { Grid } from '../models/Grid.js';
+import type { Request } from '../models/Request.js';
+import {
+    calculateCreationCost,
+    calculateUpdateCost,
+} from '../utils/pricing.js';
 
 export class GridService {
     private static instance: GridService | null = null;
     private gridRepository: GridRepository;
-    private userRepository: UserRepository;
-    private requestRepository: RequestRepository;
+    private userService: UserService;
+    private requestService: RequestService;
 
     private constructor() {
         this.gridRepository = gridRepository;
-        this.userRepository = userRepository;
-        this.requestRepository = requestRepository;
+        this.userService = userService;
+        this.requestService = requestService;
     }
 
     public static getInstance() {
@@ -34,46 +34,27 @@ export class GridService {
         return GridService.instance;
     }
 
+    // check if the user has enough credit and create the grid
     public async create(userId: string, matrix: number[][]) {
-        const user = await this.userRepository.findById(userId);
+        const user = await this.userService.findById(userId);
 
-        if (!user) {
-            throw new AppError('user not found.', 404);
-        }
-        const cost = this.calculateCreationCost(
-            matrix.length,
-            matrix[0].length,
-        );
+        const cost = calculateCreationCost(matrix.length, matrix[0].length);
 
-        if (user.credit < cost) {
-            throw new AppError('insufficient credits.', 400);
-        }
+        await this.userService.checkCredit(user.credit, cost);
 
         const grid = await this.gridRepository.create(user.id, matrix);
 
-        const result = await this.userRepository.subtractCredit(
-            user.email,
-            cost,
-        );
-
-        if (!result) {
-            throw new Error();
-        }
+        await this.userService.subtractCredit(user.email, cost);
 
         return grid;
     }
 
-    public async findAll() {
-        return await this.gridRepository.findAll();
+    public async findAll(userId: string) {
+        return await this.gridRepository.findAll(userId);
     }
 
     public async checkStatus(gridId: string) {
-        const requests = await this.requestRepository.checkPending(gridId);
-
-        if (requests.length !== 0) {
-            return 'there is pending requests.';
-        }
-        return `there isn't pending requests.`;
+        return await this.requestService.checkStatus(gridId);
     }
 
     public async history(gridId: string, filter: Filter) {
@@ -81,98 +62,70 @@ export class GridService {
     }
 
     public async pending(gridId: string) {
-        return await this.requestRepository.checkPending(gridId);
+        return await this.requestService.pending(gridId);
     }
 
+    // check if user has enough credit and compute the path
     public async solve(gridId: string, points: Points, userId: string) {
-        const grid = await this.gridRepository.findById(gridId);
-
-        if (!grid) {
-            throw new AppError('grid not found', 404);
-        }
+        const grid = await this.findById(gridId);
 
         const instance = new AStarFinder(grid.instance);
-        const cost = this.calculateCreationCost(
+        const cost = calculateCreationCost(
             grid.instance.grid.matrix.length,
             grid.instance.grid.matrix[0].length,
         );
 
-        const user = await this.userRepository.findById(userId);
+        const user = await this.userService.findById(userId);
 
-        if (!user) {
-            throw new AppError('user not found.', 404);
-        }
-
-        if (user.credit < cost) {
-            throw new AppError('insufficient credits.', 400);
-        }
+        await this.userService.checkCredit(user.credit, cost);
 
         const path = instance.findPath(points.start, points.goal);
-        const result = await this.userRepository.subtractCredit(
-            user.email,
-            cost,
-        );
-
-        if (!result) {
-            throw new Error();
+        const pathTime = path.length;
+        let pathCost = 0;
+        for (let i = 1; i < path.length; i++) {
+            const dx = Math.abs(path[i][0] - path[i - 1][0]);
+            const dy = Math.abs(path[i][1] - path[i - 1][1]);
+            pathCost += (dx === 1 && dy === 1) ? Math.SQRT2 : 1;
         }
 
-        return path;
+        const result = await this.userService.subtractCredit(user.email, cost);
+        return { path, pathTime, pathCost };
     }
 
-    private calculateCreationCost(width: number, length: number) {
-        return width * length * 0.025;
-    }
-
-    public async newRequest(
+    // create a request and update the grid if the user is the creator
+    public async reqUpdate(
         modifies: number[][],
         gridId: string,
         userId: string,
     ) {
-        const request = await this.requestRepository.create(
+        const grid = await this.findById(gridId);
+
+        const numberOfRows = grid.instance.grid.matrix.length;
+        const numberOfColumns = grid.instance.grid.matrix[0].length;
+
+        for (const [x, y] of modifies) {
+            if (x < 0 || x >= numberOfRows || y < 0 || y >= numberOfColumns) {
+                throw new AppError(
+                    `coordinates [${x}, ${y}] are out of grid bounds`,
+                    400,
+                );
+            }
+        }
+
+        const request = await this.requestService.create(
             modifies,
             gridId,
             userId,
         );
 
-        if (!request) {
-            throw new AppError(`can't create the request.`, 400);
-        }
-
-        const grid = await this.gridRepository.findById(gridId);
-
-        if (!grid) {
-            throw new AppError('grid not found.', 404);
-        }
-
         if (userId === grid.user_id) {
-            return this.update(gridId, modifies, request.id);
-        } else return { immediate: false, message: request };
+            return this.update(grid, modifies, request);
+        } else return request;
     }
 
-    public async update(
-        gridId: string,
-        modifies: number[][],
-        requestId: number,
-    ) {
-        const grid = await this.gridRepository.findById(gridId);
-
-        if (!grid) {
-            throw new AppError('grid not found.', 404);
-        }
-
+    // update the grid, save the old version and approve the associated request
+    public async update(grid: Grid, modifies: number[][], request: Request) {
         const oldMatrix = grid.instance.grid.matrix;
-        const numberOfRows = oldMatrix.length;
-        const numberOfColumns = oldMatrix[0].length;
-
-        for (const [x, y] of modifies) {
-            if (x < 0 || x >= numberOfRows || y < 0 || y >= numberOfColumns) {
-                throw new AppError(
-                    `coordinates [${x}, ${y}] are out of grid bounds.`,
-                    400,
-                );
-            }
-        }
 
         const newMatrix = oldMatrix.map((row) => [...row]);
 
@@ -180,28 +133,30 @@ export class GridService {
             newMatrix[x][y] = newMatrix[x][y] === 0 ? 1 : 0;
         }
 
-        const result = await this.gridRepository.update(
+        await this.gridRepository.update(
             oldMatrix,
             newMatrix,
-            requestId,
-            gridId,
+            request.id,
+            grid.id,
         );
 
-        if (!result) {
-            throw new AppError(`can't update the grid.`, 400);
+        if (request.user_id !== grid.user_id) {
+            const user = await this.userService.findById(request.user_id);
+            const cost = calculateUpdateCost(modifies.length);
+            await this.userService.subtractCredit(user.email, cost);
         }
+        await this.requestService.approve(request.id, true);
 
-        await this.requestRepository.approve(requestId, true);
-
-        return { immediate: true, message: 'grid updated.' };
-    }
-
-    public calculateUpdateCost(numberOfModifies: number) {
-        return numberOfModifies * 0.35;
+        return request;
     }
 
     public async findById(gridId: string) {
-        return await this.gridRepository.findById(gridId);
+        const grid = await this.gridRepository.findById(gridId);
+
+        if (!grid) {
+            throw new AppError('grid not found', 404);
+        }
+        return grid;
     }
 }
 

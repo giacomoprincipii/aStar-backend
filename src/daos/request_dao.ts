@@ -36,7 +36,7 @@ export class RequestDAO {
     public async approve(requestId: number, isApproved: boolean) {
         const status = isApproved ? stat.approved : stat.rejected;
 
-        return await this.requestModel.update(
+        await this.requestModel.update(
             { status },
             {
                 where: {

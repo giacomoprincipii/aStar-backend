@@ -19,12 +19,13 @@ export class OldGridDAO {
     }
 
     public async create(requestId: number, matrix: number[][]) {
-        return await this.oldGridModel.create({
+        await this.oldGridModel.create({
             matrix,
             request_id: requestId,
         });
     }
 
+    // execute the query with filters and join the requests table to retrive the status
     public async findAll(gridId: string, filter: Filter) {
         const queryFilter: WhereOptions = {
             grid_id: gridId,

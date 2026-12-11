@@ -1,5 +1,3 @@
-CREATE DATABASE astar;
-
 \c astar;
 
 CREATE TYPE stat as enum (

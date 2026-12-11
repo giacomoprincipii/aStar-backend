@@ -31,6 +31,6 @@ export const errorHandler = (
     }
 
     return res.status(500).json({
-        error: 'internal server error.',
+        error: 'internal server error',
     });
 };
