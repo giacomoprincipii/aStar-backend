@@ -1,3 +1,5 @@
+import { StatusCodes } from 'http-status-codes';
+
 export class AppError extends Error {
     public readonly statusCode: number;
 
@@ -10,35 +12,14 @@ export class AppError extends Error {
 
 export class TokenError extends AppError {
     constructor(message: string) {
-        super(message, 401);
+        super(message, StatusCodes.UNAUTHORIZED);
         this.name = 'TokenError';
     }
 }
 
 export class UserError extends AppError {
     constructor(message: string) {
-        super(message, 403);
+        super(message, StatusCodes.FORBIDDEN);
         this.name = 'UserError';
-    }
-}
-
-export class GridError extends AppError {
-    constructor(message: string) {
-        super(message, 400);
-        this.name = 'GridError';
-    }
-}
-
-export class FilterError extends AppError {
-    constructor(message: string) {
-        super(message, 400);
-        this.name = 'FilterError';
-    }
-}
-
-export class ModifiesError extends AppError {
-    constructor(message: string) {
-        super(message, 400);
-        this.name = 'ModifiesError';
     }
 }

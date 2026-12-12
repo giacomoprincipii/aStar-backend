@@ -5,6 +5,7 @@ import {
 import jwt from 'jsonwebtoken';
 import { PRIVATE_KEY } from '../config/env.js';
 import { AppError } from '../errors/custom_errors.js';
+import { StatusCodes } from 'http-status-codes';
 
 export class UserService {
     private static instance: UserService | null = null;
@@ -26,11 +27,11 @@ export class UserService {
         const user = await this.userRepository.findByEmail(email);
 
         if (!user) {
-            throw new AppError('invalid credential', 401);
+            throw new AppError('invalid credential', StatusCodes.UNAUTHORIZED);
         }
 
         if (user.password !== password) {
-            throw new AppError('invalid credential', 401);
+            throw new AppError('invalid credential', StatusCodes.UNAUTHORIZED);
         }
 
         const userToken = jwt.sign(
@@ -65,7 +66,7 @@ export class UserService {
         const user = await this.userRepository.findByEmail(email);
 
         if (!user) {
-            throw new AppError('user not found', 404);
+            throw new AppError('user not found', StatusCodes.NOT_FOUND);
         }
         return user;
     }
@@ -74,14 +75,14 @@ export class UserService {
         const user = await this.userRepository.findById(id);
 
         if (!user) {
-            throw new AppError('user not found', 404);
+            throw new AppError('user not found', StatusCodes.NOT_FOUND);
         }
         return user;
     }
 
     public checkCredit(credit: number, price: number) {
         if (credit < price) {
-            throw new AppError('insufficient credits', 400);
+            throw new AppError('insufficient credits', StatusCodes.BAD_REQUEST);
         }
     }
 }

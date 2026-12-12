@@ -1,5 +1,4 @@
 import 'express';
-import { stat } from './enums.js';
 
 declare global {
     namespace Express {
@@ -20,7 +19,6 @@ declare module 'jsonwebtoken' {
 export interface Filter {
     before: Date | null;
     after: Date | null;
-    status: stat;
 }
 
 export interface Points {

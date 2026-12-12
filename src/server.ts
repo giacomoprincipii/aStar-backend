@@ -1,4 +1,5 @@
 import express, { type Request, type Response } from 'express';
+import './models/associations.js'; 
 import { PORT } from './config/env.js';
 import { usersRouter } from './routes/user_routes.js';
 import { gridsRouter } from './routes/grid_routes.js';

@@ -1,20 +1,15 @@
 import {
-    requestService,
-    type RequestService,
-} from '../services/request_service.js';
-import {
     workflowService,
     type WorkflowService,
 } from '../services/workflow_service.js';
 import type { Request, Response, NextFunction } from 'express';
+import { StatusCodes } from 'http-status-codes';
 
 class RequestController {
     private static instance: RequestController | null = null;
-    private requestService: RequestService;
     private workflowService: WorkflowService;
 
     private constructor() {
-        this.requestService = requestService;
         this.workflowService = workflowService;
     }
 
@@ -36,7 +31,7 @@ class RequestController {
                 req.body.approve,
                 req.userId!,
             );
-            res.status(200).json(result);
+            res.status(StatusCodes.OK).json(result);
         } catch (err) {
             next(err);
         }

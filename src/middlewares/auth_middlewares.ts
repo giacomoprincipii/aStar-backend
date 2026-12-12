@@ -7,16 +7,16 @@ import { TokenError, UserError } from '../errors/custom_errors.js';
 export const isAuth = (req: Request, res: Response, next: NextFunction) => {
     const rawToken = req.headers.authorization;
     if (!rawToken) {
-        return next(new TokenError(`there isn't the token`));
+        return next(new TokenError(`token is missing`));
     }
 
     const splittedRawToken = rawToken.split(' ');
     if (splittedRawToken.length !== 2) {
-        return next(new TokenError(`the token has more than 2 parts`));
+        return next(new TokenError(`token must have exactly 2 parts`));
     }
 
     if (splittedRawToken[0] !== 'Bearer') {
-        return next(new TokenError(`the token don't have 'Bearer' at start`));
+        return next(new TokenError(`token must start with 'Bearer'`));
     }
 
     try {
@@ -36,5 +36,5 @@ export const isAuth = (req: Request, res: Response, next: NextFunction) => {
 export const isAdmin = (req: Request, res: Response, next: NextFunction) => {
     if (req.isAdmin === true) {
         next();
-    } else next(new UserError(`the user isn't an Admin`));
+    } else next(new UserError(`user is not an admin`));
 };

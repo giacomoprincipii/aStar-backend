@@ -14,6 +14,7 @@ import {
     calculateCreationCost,
     calculateUpdateCost,
 } from '../utils/pricing.js';
+import { StatusCodes } from 'http-status-codes';
 
 export class GridService {
     private static instance: GridService | null = null;
@@ -69,6 +70,24 @@ export class GridService {
     public async solve(gridId: string, points: Points, userId: string) {
         const grid = await this.findById(gridId);
 
+        const numberOfRows = grid.instance.grid.matrix.length;
+        const numberOfColumns = grid.instance.grid.matrix[0].length;
+
+        this.validatePointBounds(
+            points.start.x,
+            points.start.y,
+            numberOfRows,
+            numberOfColumns,
+            'start',
+        );
+        this.validatePointBounds(
+            points.goal.x,
+            points.goal.y,
+            numberOfRows,
+            numberOfColumns,
+            'goal',
+        );
+
         const instance = new AStarFinder(grid.instance);
         const cost = calculateCreationCost(
             grid.instance.grid.matrix.length,
@@ -85,10 +104,10 @@ export class GridService {
         for (let i = 1; i < path.length; i++) {
             const dx = Math.abs(path[i][0] - path[i - 1][0]);
             const dy = Math.abs(path[i][1] - path[i - 1][1]);
-            pathCost += (dx === 1 && dy === 1) ? Math.SQRT2 : 1;
+            pathCost += dx === 1 && dy === 1 ? Math.SQRT2 : 1;
         }
 
-        const result = await this.userService.subtractCredit(user.email, cost);
+        await this.userService.subtractCredit(user.email, cost);
         return { path, pathTime, pathCost };
     }
 
@@ -104,12 +123,7 @@ export class GridService {
         const numberOfColumns = grid.instance.grid.matrix[0].length;
 
         for (const [x, y] of modifies) {
-            if (x < 0 || x >= numberOfRows || y < 0 || y >= numberOfColumns) {
-                throw new AppError(
-                    `coordinates [${x}, ${y}] are out of grid bounds`,
-                    400,
-                );
-            }
+            this.validatePointBounds(x, y, numberOfRows, numberOfColumns);
         }
 
         const request = await this.requestService.create(
@@ -154,9 +168,27 @@ export class GridService {
         const grid = await this.gridRepository.findById(gridId);
 
         if (!grid) {
-            throw new AppError('grid not found', 404);
+            throw new AppError('grid not found', StatusCodes.NOT_FOUND);
         }
         return grid;
+    }
+
+    private validatePointBounds(
+        x: number,
+        y: number,
+        numberOfRows: number,
+        numberOfColumns: number,
+        pointName?: string,
+    ): void {
+        if (x < 0 || x >= numberOfColumns || y < 0 || y >= numberOfRows) {
+            const label = pointName
+                ? `${pointName} coordinates`
+                : 'Coordinates';
+            throw new AppError(
+                `${label} [${x}, ${y}] are out of grid bounds`,
+                StatusCodes.BAD_REQUEST,
+            );
+        }
     }
 }
 

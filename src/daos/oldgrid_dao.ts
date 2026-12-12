@@ -2,6 +2,7 @@ import { OldGrid } from '../models/OldGrid.js';
 import type { Filter } from '../types/types.js';
 import { Request } from '../models/Request.js';
 import { Op, WhereOptions } from 'sequelize';
+import { stat } from '../types/enums.js';
 
 export class OldGridDAO {
     private static instance: OldGridDAO | null = null;
@@ -27,27 +28,28 @@ export class OldGridDAO {
 
     // execute the query with filters and join the requests table to retrive the status
     public async findAll(gridId: string, filter: Filter) {
-        const queryFilter: WhereOptions = {
-            grid_id: gridId,
-            status: filter.status,
-        };
+        const oldGridWhere: WhereOptions = {};
 
         if (filter.after && filter.before) {
-            queryFilter.create_date = {
+            oldGridWhere.timestamp = {
                 [Op.between]: [filter.after, filter.before],
             };
         } else if (filter.after) {
-            queryFilter.create_date = { [Op.gte]: filter.after };
+            oldGridWhere.timestamp = { [Op.gte]: filter.after };
         } else if (filter.before) {
-            queryFilter.create_date = { [Op.lte]: filter.before };
+            oldGridWhere.timestamp = { [Op.lte]: filter.before };
         }
 
         return await this.oldGridModel.findAll({
+            where: oldGridWhere,
             include: [
                 {
                     model: Request,
-                    where: queryFilter,
-                    attributes: ['status'],
+                    where: {
+                        grid_id: gridId,
+                        status: stat.approved,
+                    },
+                    required: true,
                 },
             ],
             order: [['timestamp', 'DESC']],

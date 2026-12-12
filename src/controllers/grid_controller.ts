@@ -1,5 +1,6 @@
 import { gridService, type GridService } from '../services/grid_service.js';
 import type { Request, Response, NextFunction } from 'express';
+import { StatusCodes } from 'http-status-codes';
 
 class GridController {
     private static instance: GridController | null = null;
@@ -22,7 +23,7 @@ class GridController {
                 req.userId!,
                 req.body.matrix,
             );
-            res.status(201).json(grid);
+            res.status(StatusCodes.CREATED).json(grid);
         } catch (err) {
             next(err);
         }
@@ -35,7 +36,7 @@ class GridController {
     ) => {
         try {
             const grids = await this.gridService.findAll(req.userId!);
-            res.status(200).json(grids);
+            res.status(StatusCodes.OK).json(grids);
         } catch (err) {
             next(err);
         }
@@ -48,7 +49,7 @@ class GridController {
     ) => {
         try {
             const status = await this.gridService.checkStatus(req.params.id);
-            res.status(200).json({
+            res.status(StatusCodes.OK).json({
                 message: status,
             });
         } catch (err) {
@@ -62,11 +63,15 @@ class GridController {
         next: NextFunction,
     ) => {
         try {
-            const history = await this.gridService.history(
-                req.params.id,
-                req.body.filter,
-            );
-            res.status(200).json(history);
+            const history = await this.gridService.history(req.params.id, {
+                after: req.query.after
+                    ? new Date(req.query.after as string)
+                    : null,
+                before: req.query.before
+                    ? new Date(req.query.before as string)
+                    : null,
+            });
+            res.status(StatusCodes.OK).json(history);
         } catch (err) {
             next(err);
         }
@@ -79,7 +84,7 @@ class GridController {
     ) => {
         try {
             const pending = await this.gridService.pending(req.params.id);
-            res.status(200).json(pending);
+            res.status(StatusCodes.OK).json(pending);
         } catch (err) {
             next(err);
         }
@@ -96,7 +101,7 @@ class GridController {
                 req.body,
                 req.userId!,
             );
-            res.status(200).json(path);
+            res.status(StatusCodes.OK).json(path);
         } catch (err) {
             next(err);
         }
@@ -113,7 +118,7 @@ class GridController {
                 req.params.id,
                 req.userId!,
             );
-            res.status(200).json(result);
+            res.status(StatusCodes.OK).json(result);
         } catch (err) {
             next(err);
         }

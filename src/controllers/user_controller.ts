@@ -1,5 +1,6 @@
 import { userService, type UserService } from '../services/user_service.js';
 import type { Request, Response, NextFunction } from 'express';
+import { StatusCodes } from 'http-status-codes';
 
 class UserController {
     private static instance: UserController | null = null;
@@ -22,7 +23,7 @@ class UserController {
                 req.body.email,
                 req.body.password,
             );
-            res.status(200).json(userToken);
+            res.status(StatusCodes.OK).json(userToken);
         } catch (err) {
             next(err);
         }
@@ -35,7 +36,7 @@ class UserController {
     ) => {
         try {
             await this.userService.recharge(req.body.email, req.body.credit);
-            res.status(200).json({
+            res.status(StatusCodes.OK).json({
                 message: 'credits added.',
             });
         } catch (err) {
