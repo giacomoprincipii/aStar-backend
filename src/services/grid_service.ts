@@ -15,6 +15,8 @@ import {
     calculateUpdateCost,
 } from '../utils/pricing.js';
 import { StatusCodes } from 'http-status-codes';
+import { db } from '../connections/db.js';
+import type { Transaction } from 'sequelize';
 
 export class GridService {
     private static instance: GridService | null = null;
@@ -43,11 +45,11 @@ export class GridService {
 
         await this.userService.checkCredit(user.credit, cost);
 
-        const grid = await this.gridRepository.create(user.id, matrix);
-
-        await this.userService.subtractCredit(user.email, cost);
-
-        return grid;
+        return await db.transaction(async (t: Transaction) => {
+            const grid = await this.gridRepository.create(user.id, matrix, t);
+            await this.userService.subtractCredit(user.email, cost, t);
+            return grid;
+        }); 
     }
 
     public async findAll(userId: string) {
@@ -147,21 +149,24 @@ export class GridService {
             newMatrix[x][y] = newMatrix[x][y] === 0 ? 1 : 0;
         }
 
-        await this.gridRepository.update(
+        return await db.transaction(async t => {
+            await this.gridRepository.update(
             oldMatrix,
             newMatrix,
             request.id,
             grid.id,
+            t
         );
 
         if (request.user_id !== grid.user_id) {
             const user = await this.userService.findById(request.user_id);
             const cost = calculateUpdateCost(modifies.length);
-            await this.userService.subtractCredit(user.email, cost);
+            await this.userService.subtractCredit(user.email, cost, t);
         }
-        await this.requestService.approve(request.id, true);
+        await this.requestService.approve(request.id, true, t);
 
         return request;
+        });
     }
 
     public async findById(gridId: string) {

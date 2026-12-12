@@ -1,4 +1,5 @@
 import { userDAO, type UserDAO } from '../daos/user_dao.js';
+import { Transaction } from 'sequelize';
 
 export class UserRepository {
     private static instance: UserRepository | null = null;
@@ -27,8 +28,8 @@ export class UserRepository {
         return await this.userDAO.addCredit(email, credit);
     }
 
-    public async subtractCredit(email: string, cost: number) {
-        return await this.userDAO.subtractCredit(email, cost);
+    public async subtractCredit(email: string, cost: number, t?: Transaction) {
+        return await this.userDAO.subtractCredit(email, cost, t);
     }
 }
 

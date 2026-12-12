@@ -1,4 +1,5 @@
 import { Grid } from '../models/Grid.js';
+import { Transaction } from 'sequelize';
 
 export class GridDAO {
     private static instance: GridDAO | null = null;
@@ -15,16 +16,19 @@ export class GridDAO {
         return GridDAO.instance;
     }
 
-    public async create(userId: string, matrix: number[][]) {
-        return await this.gridModel.create({
-            size: [matrix.length, matrix[0].length],
-            instance: {
-                grid: {
-                    matrix,
+    public async create(userId: string, matrix: number[][], t?: Transaction) {
+        return await this.gridModel.create(
+            {
+                size: [matrix.length, matrix[0].length],
+                instance: {
+                    grid: {
+                        matrix,
+                    },
                 },
+                user_id: userId,
             },
-            user_id: userId,
-        });
+            { transaction: t }
+        );
     }
 
     public async findAll(userId: string) {
@@ -39,7 +43,7 @@ export class GridDAO {
         return await this.gridModel.findByPk(gridId);
     }
 
-    public async updateMatrix(matrix: number[][], gridId: string) {
+    public async updateMatrix(matrix: number[][], gridId: string, t?: Transaction) {
         await this.gridModel.update(
             {
                 instance: { grid: { matrix } },
@@ -48,6 +52,7 @@ export class GridDAO {
                 where: {
                     id: gridId,
                 },
+                transaction : t
             },
         );
     }

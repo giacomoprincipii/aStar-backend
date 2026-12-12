@@ -6,6 +6,7 @@ import { AppError, UserError } from '../errors/custom_errors.js';
 import { stat } from '../types/enums.js';
 import type { Request } from '../models/Request.js';
 import { StatusCodes } from 'http-status-codes';
+import { Transaction } from 'sequelize';
 
 export class RequestService {
     private static instance: RequestService | null = null;
@@ -39,8 +40,8 @@ export class RequestService {
         }
     }
 
-    public async approve(requestId: number, status: boolean) {
-        await this.requestRepository.approve(requestId, status);
+    public async approve(requestId: number, status: boolean, t?: Transaction) {
+        await this.requestRepository.approve(requestId, status, t);
     }
 
     public async checkStatus(gridId: string) {

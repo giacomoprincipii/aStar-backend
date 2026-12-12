@@ -1,6 +1,7 @@
 import { gridDAO, type GridDAO } from '../daos/grid_dao.js';
 import { oldGridDAO, type OldGridDAO } from '../daos/oldgrid_dao.js';
 import type { Filter } from '../types/types.js';
+import { Transaction } from 'sequelize';
 
 export class GridRepository {
     private static instance: GridRepository | null = null;
@@ -19,8 +20,8 @@ export class GridRepository {
         return GridRepository.instance;
     }
 
-    public async create(userId: string, matrix: number[][]) {
-        return await this.gridDAO.create(userId, matrix);
+    public async create(userId: string, matrix: number[][], t?: Transaction) {
+        return await this.gridDAO.create(userId, matrix, t);
     }
 
     public async findAll(userId: string) {
@@ -40,9 +41,10 @@ export class GridRepository {
         newMatrix: number[][],
         requestId: number,
         gridId: string,
+        t?: Transaction
     ) {
-        await this.oldGridDAO.create(requestId, oldMatrix);
-        await this.gridDAO.updateMatrix(newMatrix, gridId);
+        await this.oldGridDAO.create(requestId, oldMatrix, t);
+        await this.gridDAO.updateMatrix(newMatrix, gridId, t);
     }
 }
 

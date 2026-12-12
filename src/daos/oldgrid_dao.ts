@@ -1,7 +1,7 @@
 import { OldGrid } from '../models/OldGrid.js';
 import type { Filter } from '../types/types.js';
 import { Request } from '../models/Request.js';
-import { Op, WhereOptions } from 'sequelize';
+import { Op, Transaction, WhereOptions } from 'sequelize';
 import { stat } from '../types/enums.js';
 
 export class OldGridDAO {
@@ -19,11 +19,14 @@ export class OldGridDAO {
         return OldGridDAO.instance;
     }
 
-    public async create(requestId: number, matrix: number[][]) {
-        await this.oldGridModel.create({
-            matrix,
-            request_id: requestId,
-        });
+    public async create(requestId: number, matrix: number[][], t?: Transaction) {
+        await this.oldGridModel.create(
+            {
+                matrix,
+                request_id: requestId,
+            },
+            { transaction : t}
+        );
     }
 
     // execute the query with filters and join the requests table to retrive the status

@@ -1,4 +1,5 @@
 import { User } from '../models/User.js';
+import { Transaction } from 'sequelize';
 
 export class UserDAO {
     private static instance: UserDAO | null = null;
@@ -37,12 +38,13 @@ export class UserDAO {
         return modifiedRow;
     }
 
-    public async subtractCredit(email: string, cost: number) {
+    public async subtractCredit(email: string, cost: number, t?: Transaction) {
         const [[, modifiedRow]] = await this.userModel.decrement('credit', {
             by: cost,
             where: {
                 email,
             },
+            transaction: t
         });
         return modifiedRow;
     }

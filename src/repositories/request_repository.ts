@@ -1,5 +1,6 @@
+import { Transaction } from 'sequelize';
 import { requestDAO, type RequestDAO } from '../daos/request_dao.js';
-import type { Request, Response } from 'express';
+
 
 export class RequestRepository {
     private static instance: RequestRepository | null = null;
@@ -24,8 +25,8 @@ export class RequestRepository {
         return await this.requestDAO.create(modifies, gridId, userId);
     }
 
-    public async approve(requestId: number, status: boolean) {
-        return await this.requestDAO.approve(requestId, status);
+    public async approve(requestId: number, status: boolean, t?: Transaction) {
+        return await this.requestDAO.approve(requestId, status, t);
     }
 
     public async findById(id: number) {

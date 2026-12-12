@@ -1,3 +1,4 @@
+import { Transaction } from 'sequelize';
 import { Request } from '../models/Request.js';
 import { stat } from '../types/enums.js';
 
@@ -33,7 +34,7 @@ export class RequestDAO {
         });
     }
 
-    public async approve(requestId: number, isApproved: boolean) {
+    public async approve(requestId: number, isApproved: boolean, t?: Transaction) {
         const status = isApproved ? stat.approved : stat.rejected;
 
         await this.requestModel.update(
@@ -42,6 +43,7 @@ export class RequestDAO {
                 where: {
                     id: requestId,
                 },
+                transaction: t
             },
         );
     }

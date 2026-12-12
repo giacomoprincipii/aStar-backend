@@ -6,6 +6,7 @@ import jwt from 'jsonwebtoken';
 import { PRIVATE_KEY } from '../config/env.js';
 import { AppError } from '../errors/custom_errors.js';
 import { StatusCodes } from 'http-status-codes';
+import { Transaction } from 'sequelize';
 
 export class UserService {
     private static instance: UserService | null = null;
@@ -58,8 +59,8 @@ export class UserService {
         await this.userRepository.addCredit(email, credit);
     }
 
-    public async subtractCredit(email: string, credit: number) {
-        await this.userRepository.subtractCredit(email, credit);
+    public async subtractCredit(email: string, credit: number, t?: Transaction) {
+        await this.userRepository.subtractCredit(email, credit, t);
     }
 
     public async findByEmail(email: string) {
