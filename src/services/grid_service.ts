@@ -184,11 +184,11 @@ export class GridService {
         numberOfRows: number,
         numberOfColumns: number,
         pointName?: string,
-    ): void {
+    ) {
         if (x < 0 || x >= numberOfColumns || y < 0 || y >= numberOfRows) {
             const label = pointName
                 ? `${pointName} coordinates`
-                : 'Coordinates';
+                : 'coordinates';
             throw new AppError(
                 `${label} [${x}, ${y}] are out of grid bounds`,
                 StatusCodes.BAD_REQUEST,
