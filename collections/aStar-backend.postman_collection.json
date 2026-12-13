@@ -1,0 +1,3098 @@
+{
+  "info": {
+    "_postman_id": "def2a9a0-2826-4af3-856d-af81fc4cf4e8",
+    "name": "aStar-backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56728092",
+    "_collection_link": "https://go.postman.co/collection/56728092-def2a9a0-2826-4af3-856d-af81fc4cf4e8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "login",
+          "item": [
+            {
+              "name": "login success",
+              "item": [
+                {
+                  "name": "login - user",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          "if (pm.response.code === 200) {",
+                          "    pm.environment.set(\"JWT_TOKEN_USER\", pm.response.json());",
+                          "}",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"dmeakes2@dailymail.co.uk\",\r\n    \"password\": \"xF6%S##!f@\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/login",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "login"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "login - poor user",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          "if (pm.response.code === 200) {",
+                          "    pm.environment.set(\"JWT_TOKEN_POOR_USER\", pm.response.json());",
+                          "}",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"tregitz1@wikispaces.com\",\r\n    \"password\": \"yJ4#oA$6IE!\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/login",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "login"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "login - admin",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          "if (pm.response.code === 200) {",
+                          "    pm.environment.set(\"JWT_TOKEN_ADMIN\", pm.response.json());",
+                          "}",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jhoonahan0@blogs.com\",\r\n    \"password\": \"gU0!@cl4oIb\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/login",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "login"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "login fail",
+              "item": [
+                {
+                  "name": "login - missing password",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jhoonahan0@blogs.com\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/login",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "login"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "login - missing email",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"password\": \"gU0!@cl4oIb\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/login",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "login"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "login - wrong email",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"example@gmail.com\",\r\n    \"password\": \"gU0!@cl4oIb\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/login",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "login"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "login - wrong password",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"jhoonahan0@blogs.com\",\r\n    \"password\": \"gU0~@cl4oIb\"\r\n}\r\n    ",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/login",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "login"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "recharge",
+          "item": [
+            {
+              "name": "recharge success",
+              "item": [
+                {
+                  "name": "recharge",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_ADMIN}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"esagg8@usnews.com\",\r\n    \"credit\": 10\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/recharge",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "recharge"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "recharge fail",
+              "item": [
+                {
+                  "name": "recharge - missing email",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_ADMIN}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"credit\": 10\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/recharge",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "recharge"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "recharge - missing credits",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_ADMIN}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"esagg8@usnews.com\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/recharge",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "recharge"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "recharge - wrong credits",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_ADMIN}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"tregitz1@wikispaces.com\",\r\n    \"credit\": -10\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/recharge",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "recharge"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "recharge - not admin",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 403\", function () {",
+                          "    pm.response.to.have.status(403);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"tregitz1@wikispaces.com\",\r\n    \"credit\": 10\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/recharge",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "recharge"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "recharge - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"email\": \"tregitz1@wikispaces.com\",\r\n    \"credit\": 10\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/users/recharge",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "users",
+                        "recharge"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "grids",
+      "item": [
+        {
+          "name": "create",
+          "item": [
+            {
+              "name": "create success",
+              "item": [
+                {
+                  "name": "create",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 201\", function () {",
+                          "    pm.response.to.have.status(201);",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"matrix\": [\r\n        [0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 1],\r\n        [0, 0, 1, 1, 0, 1, 1, 0],\r\n        [0, 0, 1, 0, 0, 0, 1, 0],\r\n        [0, 0, 0, 0, 0, 0, 1, 0],\r\n        [1, 1, 1, 0, 1, 0, 1, 0],\r\n        [0, 0, 0, 0, 1, 0, 1, 0],\r\n        [0, 0, 1, 0, 0, 0, 0, 0]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "create fail",
+              "item": [
+                {
+                  "name": "create - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"matrix\": [\r\n        [0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 1],\r\n        [0, 0, 1, 1, 0, 1, 1, 0],\r\n        [0, 0, 1, 0, 0, 0, 1, 0],\r\n        [0, 0, 0, 0, 0, 0, 1, 0],\r\n        [1, 1, 1, 0, 1, 0, 1, 0],\r\n        [0, 0, 0, 0, 1, 0, 1, 0],\r\n        [0, 0, 1, 0, 0, 0, 0, 0]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "create - missing matrix",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"matrix\": [\r\n        [0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 1],\r\n        [0, 0, 1, 1, 0, 1, 1, 0],\r\n        [0, 0, 1, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 1, 0],\r\n        [1, 1, 1, 0, 1, 0, 1, 0],\r\n        [0, 0, 0, 0, 1, 0, 1, 0],\r\n        [0, 0, 1, 0, 0, 0, 0, 0]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "create - wrong matrix",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "create - insufficient credits",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_POOR_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"matrix\": [\r\n        [0, 0, 0, 0, 0, 0, 0, 0],\r\n        [0, 0, 0, 0, 0, 0, 0, 1],\r\n        [0, 0, 1, 1, 0, 1, 1, 0],\r\n        [0, 0, 1, 0, 0, 0, 1, 0],\r\n        [0, 0, 0, 0, 0, 0, 1, 0],\r\n        [1, 1, 1, 0, 1, 0, 1, 0],\r\n        [0, 0, 0, 0, 1, 0, 1, 0],\r\n        [0, 0, 1, 0, 0, 0, 0, 0]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "view",
+          "item": [
+            {
+              "name": "view success",
+              "item": [
+                {
+                  "name": "view",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "view fail",
+              "item": [
+                {
+                  "name": "view - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "item": [
+            {
+              "name": "status success",
+              "item": [
+                {
+                  "name": "status - no pending",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/status",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "status"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "status - pending",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/status",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "status"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_REQUESTS}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "status fail",
+              "item": [
+                {
+                  "name": "status - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/status",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "status"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "history",
+          "item": [
+            {
+              "name": "history success",
+              "item": [
+                {
+                  "name": "history - no filter",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/history",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "history"
+                      ],
+                      "query": [
+                        {
+                          "key": "after",
+                          "value": "{{after}}",
+                          "disabled": true
+                        },
+                        {
+                          "key": "before",
+                          "value": "{{before}}",
+                          "disabled": true
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "history - filter after",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/history?after={{after}}",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "history"
+                      ],
+                      "query": [
+                        {
+                          "key": "after",
+                          "value": "{{after}}"
+                        },
+                        {
+                          "key": "before",
+                          "value": "{{before}}",
+                          "disabled": true
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "history - filter before",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/history?before={{before}}",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "history"
+                      ],
+                      "query": [
+                        {
+                          "key": "after",
+                          "value": "{{after}}",
+                          "disabled": true
+                        },
+                        {
+                          "key": "before",
+                          "value": "{{before}}"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "history - full filter",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/history?after={{after}}&before={{before}}",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "history"
+                      ],
+                      "query": [
+                        {
+                          "key": "after",
+                          "value": "{{after}}"
+                        },
+                        {
+                          "key": "before",
+                          "value": "{{before}}"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "history fail",
+              "item": [
+                {
+                  "name": "history - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/history",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "history"
+                      ],
+                      "query": [
+                        {
+                          "key": "after",
+                          "value": "{{after}}",
+                          "disabled": true
+                        },
+                        {
+                          "key": "before",
+                          "value": "{{before}}",
+                          "disabled": true
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "view requests",
+          "item": [
+            {
+              "name": "view requests success",
+              "item": [
+                {
+                  "name": "view requests",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/requests",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "requests"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_REQUESTS}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "view requests fail",
+              "item": [
+                {
+                  "name": "view requests - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/requests",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "requests"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_REQUESTS}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "solve",
+          "item": [
+            {
+              "name": "solve success",
+              "item": [
+                {
+                  "name": "solve",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"start\": { \"x\": 2, \"y\": 0 },\r\n    \"goal\": { \"x\": 7, \"y\": 8 }\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/solve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "solve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "solve fail",
+              "item": [
+                {
+                  "name": "solve - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"start\": { \"x\": 2, \"y\": 0 },\r\n    \"goal\": { \"x\": 7, \"y\": 8 }\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/solve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "solve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "solve - missing start",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"start\": { \"x\": 2, \"y\": 0 }\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/solve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "solve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "solve - missing goal",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"start\": { \"x\": 2, \"y\": 0 }\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/solve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "solve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "solve - wrong point",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"start\": { \"x\": \"two\", \"y\": 0 },\r\n    \"goal\": { \"x\": 7, \"y\": \"eight\" }\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/solve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "solve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "solve - out of bounds point",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"start\": { \"x\": 2, \"y\": 0 },\r\n    \"goal\": { \"x\": 7, \"y\": 8 }\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/solve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "solve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "solve - insufficient cerdits",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_POOR_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"start\": { \"x\": 2, \"y\": 0 },\r\n    \"goal\": { \"x\": 7, \"y\": 8 }\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id/solve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id",
+                        "solve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "item": [
+            {
+              "name": "update success",
+              "item": [
+                {
+                  "name": "update - creator",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"modifies\": [\r\n        [1, 1],\r\n        [1, 2],\r\n        [1, 3]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "update - user",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"modifies\": [\r\n        [0, 0]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_REQUESTS}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "update fail",
+              "item": [
+                {
+                  "name": "update - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"modifies\": [\r\n        [1, 1],\r\n        [1, 2],\r\n        [1, 3]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "update - missing modifies",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "update - wrong modifies",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"modifies\": [\r\n        [1, 1],\r\n        [1],\r\n        [1, 3]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "update - out of bounds modifies",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"modifies\": [\r\n        [1, 1],\r\n        [1, 2],\r\n        [11, 13]\r\n    ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/grids/:id",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "grids",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{GRID_ID_WITH_HISTORY}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "item": [
+        {
+          "name": "approve",
+          "item": [
+            {
+              "name": "approve success",
+              "item": [
+                {
+                  "name": "approve - accepted",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"approve\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_TO_ACCEPT}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "approve - rejected",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"approve\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_TO_REJECT}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "approve - already approved",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"approve\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_TO_REJECT}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "approve fail",
+              "item": [
+                {
+                  "name": "approve - missing token",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"approve\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_TO_ACCEPT}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "approve - missing approve",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 4010\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_TO_ACCEPT}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "approve - wrong approve",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"approve\": \"true\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_TO_ACCEPT}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "approve - not creator",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 403\", function () {",
+                          "    pm.response.to.have.status(403);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"approve\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_NOT_CREATOR}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "approve - insufficient credits",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "let responseBody = pm.response.json();",
+                          "pm.test(\"Error message is present\", function () {",
+                          "    pm.expect(responseBody).to.have.property(\"error\");",
+                          "});",
+                          ""
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{JWT_TOKEN_USER}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"approve\": true\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://{{HOST}}:{{PORT}}/requests/:id/approve",
+                      "protocol": "http",
+                      "host": [
+                        "{{HOST}}"
+                      ],
+                      "port": "{{PORT}}",
+                      "path": [
+                        "requests",
+                        ":id",
+                        "approve"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "{{REQUEST_ID_NO_CREDITS}}"
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://{{HOST}}:{{PORT}}/health",
+          "protocol": "http",
+          "host": [
+            "{{HOST}}"
+          ],
+          "port": "{{PORT}}",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "rsa_private_key_0mcj",
+      "secret": true
+    }
+  ]
+}

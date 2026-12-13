@@ -1,6 +1,6 @@
 import * as z from 'zod';
 
-const emailSchema = z.email('the email format is not valid');
+const emailSchema = z.email('email is mandatory');
 const passwordSchema = z
     .string('password is mandatory')
     .min(8, 'password must be at least 8 characters long')

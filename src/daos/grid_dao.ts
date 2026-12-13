@@ -27,7 +27,7 @@ export class GridDAO {
                 },
                 user_id: userId,
             },
-            { transaction: t }
+            { transaction: t },
         );
     }
 
@@ -43,7 +43,11 @@ export class GridDAO {
         return await this.gridModel.findByPk(gridId);
     }
 
-    public async updateMatrix(matrix: number[][], gridId: string, t?: Transaction) {
+    public async updateMatrix(
+        matrix: number[][],
+        gridId: string,
+        t?: Transaction,
+    ) {
         await this.gridModel.update(
             {
                 instance: { grid: { matrix } },
@@ -52,7 +56,7 @@ export class GridDAO {
                 where: {
                     id: gridId,
                 },
-                transaction : t
+                transaction: t,
             },
         );
     }

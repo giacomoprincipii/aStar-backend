@@ -49,7 +49,7 @@ export class GridService {
             const grid = await this.gridRepository.create(user.id, matrix, t);
             await this.userService.subtractCredit(user.email, cost, t);
             return grid;
-        }); 
+        });
     }
 
     public async findAll(userId: string) {
@@ -149,23 +149,23 @@ export class GridService {
             newMatrix[x][y] = newMatrix[x][y] === 0 ? 1 : 0;
         }
 
-        return await db.transaction(async t => {
+        return await db.transaction(async (t) => {
             await this.gridRepository.update(
-            oldMatrix,
-            newMatrix,
-            request.id,
-            grid.id,
-            t
-        );
+                oldMatrix,
+                newMatrix,
+                request.id,
+                grid.id,
+                t,
+            );
 
-        if (request.user_id !== grid.user_id) {
-            const user = await this.userService.findById(request.user_id);
-            const cost = calculateUpdateCost(modifies.length);
-            await this.userService.subtractCredit(user.email, cost, t);
-        }
-        await this.requestService.approve(request.id, true, t);
+            if (request.user_id !== grid.user_id) {
+                const user = await this.userService.findById(request.user_id);
+                const cost = calculateUpdateCost(modifies.length);
+                await this.userService.subtractCredit(user.email, cost, t);
+            }
+            await this.requestService.approve(request.id, true, t);
 
-        return request;
+            return request;
         });
     }
 

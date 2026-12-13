@@ -59,7 +59,11 @@ export class UserService {
         await this.userRepository.addCredit(email, credit);
     }
 
-    public async subtractCredit(email: string, credit: number, t?: Transaction) {
+    public async subtractCredit(
+        email: string,
+        credit: number,
+        t?: Transaction,
+    ) {
         await this.userRepository.subtractCredit(email, credit, t);
     }
 

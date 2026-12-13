@@ -34,7 +34,11 @@ export class RequestDAO {
         });
     }
 
-    public async approve(requestId: number, isApproved: boolean, t?: Transaction) {
+    public async approve(
+        requestId: number,
+        isApproved: boolean,
+        t?: Transaction,
+    ) {
         const status = isApproved ? stat.approved : stat.rejected;
 
         await this.requestModel.update(
@@ -43,7 +47,7 @@ export class RequestDAO {
                 where: {
                     id: requestId,
                 },
-                transaction: t
+                transaction: t,
             },
         );
     }

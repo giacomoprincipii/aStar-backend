@@ -19,13 +19,17 @@ export class OldGridDAO {
         return OldGridDAO.instance;
     }
 
-    public async create(requestId: number, matrix: number[][], t?: Transaction) {
+    public async create(
+        requestId: number,
+        matrix: number[][],
+        t?: Transaction,
+    ) {
         await this.oldGridModel.create(
             {
                 matrix,
                 request_id: requestId,
             },
-            { transaction : t}
+            { transaction: t },
         );
     }
 

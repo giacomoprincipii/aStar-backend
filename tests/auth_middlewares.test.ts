@@ -4,6 +4,15 @@ import jwt from 'jsonwebtoken';
 import { isAuth } from '../src/middlewares/auth_middlewares.js';
 import { TokenError } from '../src/errors/custom_errors.js';
 
+declare global {
+    namespace Express {
+        interface Request {
+            userId?: string;
+            isAdmin?: boolean;
+        }
+    }
+}
+
 describe('test for isAuth()', () => {
     const mockRes = {} as Response;
     

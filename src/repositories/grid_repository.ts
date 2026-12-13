@@ -41,7 +41,7 @@ export class GridRepository {
         newMatrix: number[][],
         requestId: number,
         gridId: string,
-        t?: Transaction
+        t?: Transaction,
     ) {
         await this.oldGridDAO.create(requestId, oldMatrix, t);
         await this.gridDAO.updateMatrix(newMatrix, gridId, t);

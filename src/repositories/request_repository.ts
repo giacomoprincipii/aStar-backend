@@ -1,7 +1,6 @@
 import { Transaction } from 'sequelize';
 import { requestDAO, type RequestDAO } from '../daos/request_dao.js';
 
-
 export class RequestRepository {
     private static instance: RequestRepository | null = null;
     private requestDAO: RequestDAO;
