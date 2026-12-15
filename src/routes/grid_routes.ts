@@ -8,7 +8,6 @@ import {
     solveSchema,
     updateSchema,
 } from '../schemas/grid_schemas.js';
-import { hi } from 'zod/locales';
 
 export const gridsRouter = Router();
 

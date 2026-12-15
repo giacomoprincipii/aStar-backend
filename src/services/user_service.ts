@@ -24,7 +24,7 @@ export class UserService {
     }
 
     // check if the password is correct for the given email, then generate the jwt
-    public async genJwsToken(email: string, password: string) {
+    public async genJwtToken(email: string, password: string) {
         const user = await this.userRepository.findByEmail(email);
 
         if (!user) {
@@ -87,7 +87,7 @@ export class UserService {
 
     public checkCredit(credit: number, price: number) {
         if (credit < price) {
-            throw new AppError('insufficient credits', StatusCodes.BAD_REQUEST);
+            throw new AppError('insufficient credits', StatusCodes.UNAUTHORIZED);
         }
     }
 }

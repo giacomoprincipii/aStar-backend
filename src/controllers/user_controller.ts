@@ -19,7 +19,7 @@ class UserController {
 
     public login = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const userToken = await this.userService.genJwsToken(
+            const userToken = await this.userService.genJwtToken(
                 req.body.email,
                 req.body.password,
             );
@@ -37,7 +37,7 @@ class UserController {
         try {
             await this.userService.recharge(req.body.email, req.body.credit);
             res.status(StatusCodes.OK).json({
-                message: 'credits added.',
+                message: 'credits added',
             });
         } catch (err) {
             next(err);
